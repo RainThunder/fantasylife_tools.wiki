@@ -1,0 +1,56 @@
+This game, like any other game, use various file formats. Because the game was developed by not just Level-5, but with assistance from Brownie Brown and h.a.n.d.<ref>https://en.wikipedia.org/wiki/Fantasy_Life</ref>, some file formats (especially data files) cannot be found in Level-5's other games, like Yo-kai Watch. All file formats documented here use little endian.
+
+__TOC__
+
+== _file_archive.bin ==
+== Data file (.scr) ==
+== Archive file (.bin) ==
+=== File structure ===
+{|
+! Offset !! Size !! Description
+|-
+| 0x0 || 20 || Header
+|-
+| 0x14 || file size - 20 || Data
+|}
+
+=== Header ===
+Archive file header is 20 bytes long.
+{|
+! Offset !! Size !! Description
+|-
+| 0x0 || 4 || Magic number (0x430D2052)
+|-
+| 0x4 || 4 || Data length
+|-
+| 0x8 || 8 || unknown
+|-
+| 0x10 || 4 || File table offset
+|}
+
+=== File table ===
+File table are stored at the end of file, and its offset are defined in the header. Each file entry is 20 bytes long, so it's possible to calculate the number of files in this archive.
+{|
+! Offset !! Size !! Description
+|-
+| 0x0 || 1 ||
+|-
+| 0x1 || 1 || File path length
+|-
+| 0x2 || 2 ||
+|-
+| 0x4 || 4 ||
+|-
+| 0x8 || 4 || File size
+|-
+| 0xC || 4 || File path offset
+|-
+| 0x10 || 4 || File data offset
+|}
+
+== Song file (.bin) ==
+== Other file formats ==
+
+
+<references />
+
